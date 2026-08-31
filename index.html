@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador Nanoempreendedor 2027 — preciso de CNPJ? Nano isento, MEI ou CNPJ obrigatório</title>
+<meta name="description" content="Simulador gratuito: descubra em 6 perguntas se você é nanoempreendedor isento (sem CNPJ), se o MEI vale mais, ou se o CNPJ será obrigatório para você em 01/01/2027. Baseado na LC 214/2025, Decreto 12.955/2026 e Decreto 13.075/2026.">
+<link rel="canonical" href="https://daniel-filius.github.io/simulador-nanoempreendedor-2027/">
+<style>
+  :root { --azul:#0d47a1; --verde:#1b7a3d; --laranja:#c05600; --vermelho:#b3261e; --cinza:#f4f6f8; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; margin:0; color:#1c1c1c; line-height:1.55; background:#fff; }
+  header { background:var(--azul); color:#fff; padding:28px 16px; text-align:center; }
+  header h1 { margin:0 0 8px; font-size:1.5rem; }
+  header p { margin:0 auto; max-width:640px; opacity:.92; }
+  main { max-width:720px; margin:0 auto; padding:24px 16px 48px; }
+  .card { background:var(--cinza); border-radius:10px; padding:20px; margin:20px 0; }
+  label { display:block; font-weight:600; margin:16px 0 6px; }
+  input[type=number], select { width:100%; padding:10px; border:1px solid #bbb; border-radius:6px; font-size:1rem; }
+  .radio-row label { font-weight:400; display:inline-block; margin:4px 16px 4px 0; }
+  button#btn-resultado { display:block; width:100%; margin-top:22px; padding:14px; font-size:1.1rem; font-weight:700; color:#fff; background:var(--verde); border:none; border-radius:8px; cursor:pointer; }
+  button#btn-resultado:hover { background:#146030; }
+  #resultado { display:none; }
+  .veredito { border-radius:10px; padding:20px; margin:20px 0; color:#fff; }
+  .veredito.nano { background:var(--verde); }
+  .veredito.mei { background:var(--azul); }
+  .veredito.cnpj_obrigatorio { background:var(--laranja); }
+  .veredito h2 { margin:0 0 10px; font-size:1.25rem; }
+  ul.motivos li { margin:6px 0; }
+  .aviso { background:#fff3e0; border-left:4px solid var(--laranja); padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+  table { width:100%; border-collapse:collapse; margin:14px 0; font-size:.95rem; }
+  th, td { border:1px solid #ccc; padding:8px 10px; text-align:left; }
+  th { background:#e8eef7; }
+  .destaque td { font-weight:700; background:#eef7ee; }
+  .fontes, .disclaimer { font-size:.85rem; color:#444; }
+  .disclaimer { background:#fff8e1; border:1px solid #e0c860; border-radius:8px; padding:14px; margin-top:28px; }
+  .personas { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0; }
+  .personas a { flex:1 1 200px; background:var(--cinza); border-radius:8px; padding:12px; text-decoration:none; color:var(--azul); font-weight:600; font-size:.92rem; border:1px solid #dde; }
+  footer { text-align:center; font-size:.8rem; color:#666; padding:20px; border-top:1px solid #eee; }
+  .atualizado { font-size:.8rem; color:#555; text-align:center; margin-top:4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Preciso de CNPJ em 2027? — Simulador Nanoempreendedor</h1>
+  <p>Responda 6 perguntas e descubra se você é <strong>nanoempreendedor isento</strong> (sem CNPJ), se o <strong>MEI vale mais</strong>, ou se o <strong>CNPJ será obrigatório</strong> para você em 01/01/2027 — com os números na mesa.</p>
+</header>
+<main>
+  <p>A reforma tributária (LC 214/2025) criou a figura do <strong>nanoempreendedor</strong>: pessoa física com receita bruta anual <strong>inferior a R$ 40.500</strong> (metade do limite do MEI), <strong>isenta de IBS/CBS e dispensada de CNPJ</strong>. Ao mesmo tempo, o <strong>Decreto 13.075/2026</strong> obriga toda pessoa física <em>contribuinte de CBS</em> a ter CNPJ e emitir documento fiscal <strong>a partir de 1º de janeiro de 2027</strong>. De que lado você está?</p>
+
+  <div class="card" id="form-sim">
+    <label for="q-receita">1. Quanto você faturou (receita bruta) nos últimos 12 meses? (R$)</label>
+    <input type="number" id="q-receita" min="0" step="0.01" placeholder="Ex.: 36000">
+
+    <label for="q-atividade">2. Qual a sua atividade principal?</label>
+    <select id="q-atividade">
+      <option value="servicos">Prestação de serviços</option>
+      <option value="comercio">Venda de produtos (comércio / revenda)</option>
+      <option value="misto">Os dois (produtos e serviços)</option>
+    </select>
+
+    <label>3. Você vende com frequência em marketplace (Mercado Livre, Shopee, Amazon...)?</label>
+    <div class="radio-row">
+      <label><input type="radio" name="q-mkt" value="sim"> Sim</label>
+      <label><input type="radio" name="q-mkt" value="nao" checked> Não</label>
+    </div>
+
+    <label>4. Sua profissão é regulamentada por conselho de classe (médico, advogado, engenheiro, psicólogo, contador...)?</label>
+    <div class="radio-row">
+      <label><input type="radio" name="q-reg" value="sim"> Sim</label>
+      <label><input type="radio" name="q-reg" value="nao" checked> Não</label>
+    </div>
+
+    <label>5. Quantos funcionários você tem?</label>
+    <select id="q-func">
+      <option value="0">Nenhum</option>
+      <option value="1">1 funcionário</option>
+      <option value="2">2 ou mais</option>
+    </select>
+
+    <label>6. Você já contribui para o INSS hoje (carteira assinada, carnê de autônomo ou facultativo)?</label>
+    <div class="radio-row">
+      <label><input type="radio" name="q-inss" value="sim"> Sim</label>
+      <label><input type="radio" name="q-inss" value="nao" checked> Não</label>
+    </div>
+
+    <button id="btn-resultado">Ver meu resultado</button>
+  </div>
+
+  <section id="resultado" aria-live="polite">
+    <div class="veredito" id="r-box">
+      <h2 id="r-titulo"></h2>
+      <p id="r-resumo"></p>
+    </div>
+    <h3>Por quê?</h3>
+    <ul class="motivos" id="r-motivos"></ul>
+    <div id="r-avisos"></div>
+    <h3>Comparação de custo anual (valores 2026)</h3>
+    <table id="r-tabela">
+      <thead><tr><th>Formato</th><th>Custo mensal</th><th>Custo anual</th><th>INSS incluído?</th></tr></thead>
+      <tbody>
+        <tr id="linha-nano"><td>Nanoempreendedor (isento)</td><td>R$ 0,00</td><td>R$ 0,00</td><td>Não — cobertura previdenciária por conta própria</td></tr>
+        <tr id="linha-mei"><td>MEI (DAS fixo)</td><td id="c-mei-mes"></td><td id="c-mei-ano"></td><td>Sim (5% do salário mínimo)</td></tr>
+        <tr id="linha-inss"><td>Autônomo PF + INSS simplificado (11%)</td><td id="c-inss-mes"></td><td id="c-inss-ano"></td><td>Sim (sem aposentadoria por tempo de contribuição)</td></tr>
+      </tbody>
+    </table>
+    <p class="fontes">Fundamentação: <span id="r-fontes"></span>. Limites: nano &lt; R$ 40.500/ano (50% do teto do MEI); MEI até R$ 81.000/ano.</p>
+    <!-- CTA de indicação de contabilidade: DESATIVADO nesta v1 (afiliado pendente — cadastros nos
+         programas de parceria exigem dados pessoais além do escopo autônomo; ver DEPLOY.md).
+         Quando ativo, aparece apenas nos vereditos 'mei' e 'cnpj_obrigatorio'. -->
+    <div id="cta-contador" style="display:none"></div>
+  </section>
+
+  <h3>Guias por situação</h3>
+  <div class="personas">
+    <a href="cnpj-para-vender-no-mercado-livre-2027/">Vendo no Mercado Livre / Shopee como pessoa física — preciso de CNPJ?</a>
+    <a href="nanoempreendedor-ou-mei/">Sou revendedora (venda direta) — nanoempreendedor ou MEI?</a>
+    <a href="cnpj-obrigatorio-autonomo-2027/">Sou autônomo de serviços — CNPJ obrigatório em 2027?</a>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Aviso importante:</strong> este simulador é uma ferramenta educativa gratuita e <strong>não substitui consultoria contábil ou jurídica</strong>. As regras do nanoempreendedor ainda estão em regulamentação e podem mudar; a Receita Federal anunciou que a inscrição simplificada para PF contribuinte de CBS (modelo semelhante ao MEI) está em desenvolvimento. Confirme sua situação com um contador antes de decidir. Fontes oficiais:
+    <ul>
+      <li><a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/emissao-do-cnpj-e-de-documentos-fiscais-por-pessoas-fisicas-contribuintes-da-cbs-comecara-em-1o-de-janeiro-de-2027" rel="noopener" target="_blank">Receita Federal — CNPJ e documento fiscal para PF contribuinte da CBS a partir de 01/01/2027 (Decreto 13.075/2026)</a></li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp214.htm" rel="noopener" target="_blank">Lei Complementar 214/2025 (institui IBS/CBS e define o nanoempreendedor)</a></li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D12955.htm" rel="noopener" target="_blank">Decreto 12.955/2026 (regulamento)</a></li>
+    </ul>
+    <p class="atualizado">Última atualização do conteúdo e dos valores: <strong>31/08/2026</strong>. Valores de DAS-MEI e INSS baseados no salário mínimo 2026 (R$ 1.621,00).</p>
+  </div>
+</main>
+<footer>
+  Simulador Nanoempreendedor 2027 · ferramenta gratuita, sem cadastro e sem coleta de dados pessoais — o cálculo roda inteiro no seu navegador.
+</footer>
+
+<script src="simulador.js"></script>
+<script>
+(function () {
+  'use strict';
+  var btn = document.getElementById('btn-resultado');
+  function radio(name) {
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value === 'sim' : false;
+  }
+  btn.addEventListener('click', function () {
+    var receita = parseFloat(document.getElementById('q-receita').value);
+    if (isNaN(receita) || receita < 0) {
+      alert('Informe sua receita bruta dos últimos 12 meses (um número em reais).');
+      document.getElementById('q-receita').focus();
+      return;
+    }
+    var res = SimuladorNano.simular({
+      receita12m: receita,
+      atividade: document.getElementById('q-atividade').value,
+      marketplace: radio('q-mkt'),
+      profissaoRegulamentada: radio('q-reg'),
+      funcionarios: parseInt(document.getElementById('q-func').value, 10),
+      contribuiInss: radio('q-inss')
+    });
+
+    // Instrumentação: pixel 1x1 no próprio repo (lido via GitHub traffic API) — sem terceiros.
+    try { new Image().src = 'evt-resultado.gif?v=' + res.veredito + '&t=' + Date.now(); } catch (e) {}
+
+    var box = document.getElementById('r-box');
+    box.className = 'veredito ' + res.veredito;
+    document.getElementById('r-titulo').textContent = res.titulo;
+    document.getElementById('r-resumo').textContent = res.resumo;
+    var ul = document.getElementById('r-motivos');
+    ul.innerHTML = '';
+    res.motivos.forEach(function (m) {
+      var li = document.createElement('li'); li.textContent = m; ul.appendChild(li);
+    });
+    var av = document.getElementById('r-avisos');
+    av.innerHTML = '';
+    res.avisos.forEach(function (a) {
+      var d = document.createElement('div'); d.className = 'aviso'; d.textContent = a; av.appendChild(d);
+    });
+    var c = res.comparativo;
+    document.getElementById('c-mei-mes').textContent = SimuladorNano.brl(c.meiMensal);
+    document.getElementById('c-mei-ano').textContent = SimuladorNano.brl(c.meiAno);
+    document.getElementById('c-inss-mes').textContent = SimuladorNano.brl(c.inssAutonomoMensal);
+    document.getElementById('c-inss-ano').textContent = SimuladorNano.brl(c.inssAutonomoAno);
+    document.getElementById('r-fontes').textContent = res.fontes.join(' · ');
+
+    ['linha-nano', 'linha-mei', 'linha-inss'].forEach(function (id) {
+      document.getElementById(id).className = '';
+    });
+    var destaque = { nano: 'linha-nano', mei: 'linha-mei', cnpj_obrigatorio: 'linha-mei' }[res.veredito];
+    if (res.veredito !== 'cnpj_obrigatorio') document.getElementById(destaque).className = 'destaque';
+
+    var sec = document.getElementById('resultado');
+    sec.style.display = 'block';
+    sec.scrollIntoView({ behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
