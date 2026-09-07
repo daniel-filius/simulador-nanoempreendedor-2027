@@ -110,6 +110,7 @@
           avisos.push('Atenção: sem MEI e sem contribuição de autônomo, você fica SEM cobertura do INSS (aposentadoria, auxílio-doença, salário-maternidade). O MEI custa ' + brl(dasMensal) + '/mês e já inclui INSS — para muita gente vale mais que a isenção.');
         }
       }
+      motivos.push('Dispensa formalizada: o Ato Conjunto RFB/CGIBS nº 6/2026 (28/08/2026) dispensa o nanoempreendedor de CNPJ e de documentos fiscais de IBS/CBS até 31/12/2028, salvo opção voluntária pelo regime regular.');
       if (r.marketplace) {
         avisos.push('Você vende em marketplace: mesmo sendo nano isento por lei, plataformas como Mercado Livre e Shopee vêm exigindo CNPJ de vendedor habitual desde 2026 (corresponsabilidade tributária). Na prática, o MEI (' + brl(dasMensal) + '/mês) pode ser necessário para continuar vendendo.');
       }
